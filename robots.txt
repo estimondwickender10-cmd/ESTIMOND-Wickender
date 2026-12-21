@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://estimond-wickender.netlify.app/sitemap.xml
