@@ -34,25 +34,6 @@ h2{font-size:1.6rem;margin:0 0 20px}
 .c h3{margin:0 0 6px}
 .c p{margin:0;color:var(--mut);font-size:.95rem}
 .t{display:inline-block;font-size:.75rem;background:var(--bg);border:1px solid var(--bd);border-radius:20px;padding:2px 10px;margin:10px 6px 0 0;color:var(--mut)}
-.chess{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
-#bd{display:grid;grid-template-columns:repeat(8,1fr);width:min(100%,480px);aspect-ratio:1;border:3px solid var(--tx);border-radius:6px;overflow:hidden;user-select:none}
-#bd div{display:flex;align-items:center;justify-content:center;font-size:clamp(1.6rem,8vw,2.9rem);cursor:pointer;position:relative;line-height:1}
-.L{background:var(--l)}.D{background:var(--d)}
-#bd .s{box-shadow:inset 0 0 0 4px #f5c518}
-#bd .l{background-image:linear-gradient(var(--hl),var(--hl))}
-#bd .k{box-shadow:inset 0 0 0 4px #e5484d}
-#bd .m::after{content:"";position:absolute;width:26%;height:26%;border-radius:50%;background:#0003}
-.pw{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000,0 0 1px #000}.pb{color:#111;text-shadow:0 0 1px #fff8}
-.side{flex:1;min-width:220px}
-#st{font-size:1.15rem;font-weight:600;margin:0 0 14px;min-height:3em}
-.side button{margin:0 8px 8px 0}
-.note{color:var(--mut);font-size:.85rem}
-select{font:inherit;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:6px}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
-.q p{margin:0 0 12px;color:var(--tx)}.q p:last-child{margin:0}
-#hs{max-height:110px;overflow:auto;font-family:ui-monospace,monospace;font-size:.85rem;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:8px;margin-bottom:10px}
-#bd .h{box-shadow:inset 0 0 0 4px #3b82f6}
-nav .w>div{overflow-x:auto;white-space:nowrap}
 .tl{border-left:3px solid var(--ac);padding-left:20px}
 .tl div{margin-bottom:18px;position:relative}.tl div::before{content:"";position:absolute;left:-27px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--ac)}
 .tl p{margin:0;color:var(--mut)}
@@ -62,11 +43,12 @@ footer{border-top:1px solid var(--bd);padding:28px 0;color:var(--mut);text-align
 <link rel="canonical" href="https://estimond-wickender.netlify.app/">
 <meta property="og:type" content="website"><meta property="og:title" content="Estimond Wickender — Portfolio">
 <meta property="og:description" content="Estimond Wickender, étudiant en informatique, développeur web et créateur du projet de jeu haïtien Nan Katye A."><meta property="og:url" content="https://estimond-wickender.netlify.app/">
+<meta property="og:image" content="https://estimond-wickender.netlify.app/estimond-wickender.jpg">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://estimond-wickender.netlify.app/#me", "name": "Estimond Wickender", "url": "https://estimond-wickender.netlify.app/", "description": "Estimond Wickender, étudiant en informatique, développeur web et créateur du projet de jeu haïtien Nan Katye A.", "knowsAbout": ["Développement web", "Design", "Cybersécurité"]}, {"@type": "WebSite", "name": "Estimond Wickender", "url": "https://estimond-wickender.netlify.app/"}, {"@type": "ProfilePage", "url": "https://estimond-wickender.netlify.app/", "mainEntity": {"@id": "https://estimond-wickender.netlify.app/#me"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://estimond-wickender.netlify.app/#me", "name": "Estimond Wickender", "url": "https://estimond-wickender.netlify.app/", "description": "Estimond Wickender, étudiant en informatique, développeur web et créateur du projet de jeu haïtien Nan Katye A.", "knowsAbout": ["Développement web", "Design", "Cybersécurité"], "alternateName": "EstimondWickender", "image": "https://estimond-wickender.netlify.app/estimond-wickender.jpg", "affiliation": {"@type": "CollegeOrUniversity", "name": "Université Roi Henri Christophe"}, "sameAs": ["https://github.com/estimondwickender10-cmd"]}, {"@type": "WebSite", "name": "Estimond Wickender", "url": "https://estimond-wickender.netlify.app/"}, {"@type": "ProfilePage", "url": "https://estimond-wickender.netlify.app/", "mainEntity": {"@id": "https://estimond-wickender.netlify.app/#me"}}]}</script>
 </head>
 <body>
-<nav><div class="w"><b>Estimond W.</b><div><a href="#about">À propos</a><a href="#parcours">Parcours</a><a href="#formations">Formations</a><a href="#competences">Compétences</a><a href="#projets">Projets</a><a href="/nan-katye-a">Nan Katye A</a><a href="#echecs">Échecs</a><a href="#contact">Contact</a><button id="th" aria-label="Changer de thème" style="margin-left:16px">🌓</button></div></div></nav>
+<nav><div class="w"><b>Estimond W.</b><div><a href="#about">À propos</a><a href="#parcours">Parcours</a><a href="#formations">Formations</a><a href="#competences">Compétences</a><a href="#projets">Projets</a><a href="/nan-katye-a">Nan Katye A</a><a href="#terminal">Terminal</a><a href="#contact">Contact</a><button id="th" aria-label="Changer de thème" style="margin-left:16px">🌓</button></div></div></nav>
 
 
 <header class="hero"><div class="w">
@@ -74,7 +56,7 @@ footer{border-top:1px solid var(--bd);padding:28px 0;color:var(--mut);text-align
     <div style="flex:1 1 320px">
       <h1>Salut, je suis <span>Estimond Wickender</span> 👋</h1>
       <p>Étudiant en 2ème année d'informatique à l'Université Roi Henri Christophe. Développeur web, designer, passionné de cybersécurité et créateur du jeu Nan Katye A (en développement).</p>
-      <a class="cta" href="#projets">Voir mes projets</a><a class="cta o" href="#echecs">Jouer aux échecs ♟</a>
+      <a class="cta" href="#projets">Voir mes projets</a><a class="cta o" href="/assets/cv-estimond-wickender.pdf" download>📄 Télécharger mon CV</a>
     </div>
     <img src="/estimond-wickender.jpg" alt="Portrait d’Estimond Wickender" width="300" height="300"
          style="width:min(300px,70vw);height:auto;border-radius:50%;border:3px solid var(--ac);margin:0 auto">
@@ -84,7 +66,7 @@ footer{border-top:1px solid var(--bd);padding:28px 0;color:var(--mut);text-align
 
 <section id="about"><div class="w"><h2>À propos</h2>
 <div class="g">
-<div class="c"><h3>🌐 Web</h3><p>Diplômé en WordPress. HTML, CSS, JavaScript, Flask : je crée des sites et interfaces responsive.</p></div>
+<div class="c"><h3>🌐 Web</h3><p>Certifié WordPress. HTML, CSS, JavaScript, Flask : je crée des sites et interfaces responsive.</p></div>
 <div class="c"><h3>🎨 Design</h3><p>Formation en design terminée : je pense l'interface autant que le code.</p></div>
 <div class="c"><h3>🛡️ Cybersécurité</h3><p>En apprentissage : pentests, surveillance réseau, analyse de trafic.</p></div>
 <div class="c"><h3>⚙️ Systèmes</h3><p>Je m'initie à la programmation système et au fonctionnement des machines.</p></div>
@@ -99,14 +81,14 @@ footer{border-top:1px solid var(--bd);padding:28px 0;color:var(--mut);text-align
 </div>
 <div class="c q"><p>J'ai grandi à la campagne, où j'ai fait toutes mes études classiques jusqu'à 18 ans. Rien n'était facile : il fallait chercher, apprendre seul et s'adapter.</p>
 <p>J'ai traversé beaucoup de moments difficiles depuis tout petit. Chacun m'a appris la patience, la discipline et la débrouillardise, des qualités que j'applique aujourd'hui dans chaque projet.</p>
-<p>Aujourd'hui, je suis en 2ème année d'informatique. J'ai un diplôme en WordPress, j'ai terminé une formation en design, et j'apprends la cybersécurité : je fais beaucoup de pentests, avec leur lot d'échecs. Mais je ne les vis pas comme des défaites, je les vis comme des leçons.</p>
+<p>Aujourd'hui, je suis en 2ème année d'informatique. J'ai un certificat de formation WordPress, j'ai terminé une formation en design, et j'apprends la cybersécurité : je fais beaucoup de pentests, avec leur lot d'échecs. Mais je ne les vis pas comme des défaites, je les vis comme des leçons.</p>
 <p><b>Je ne m'abandonne pas, parce que j'ai un rêve à réaliser.</b> Les parcours de réussite, dans la tech comme ailleurs, sont rarement linéaires : beaucoup de créateurs et de grandes entreprises ont connu des échecs et des années de galère avant de réussir. Mon histoire est en train de s'écrire.</p></div>
 </div></section>
 
 <section id="formations"><div class="w"><h2>Formations &amp; expérience</h2>
 <div class="tl">
 <div><b>Jusqu'à 18 ans</b><p>Études classiques à la campagne.</p></div>
-<div><b>Diplôme WordPress</b><p>Création et gestion de sites web avec WordPress.</p></div>
+<div><b>Certificat de formation WordPress</b><p>Création et gestion de sites web. Cap-Haïtien, 20, 22 et 23 décembre 2025.</p><a href="/img/certificat-wordpress.jpg"><img src="/img/certificat-wordpress.jpg" alt="Certificat de formation WordPress d’Estimond Wickender" loading="lazy" style="max-width:min(100%,380px);height:auto;border-radius:8px"></a></div>
 <div><b>Formation en design</b><p>Terminée : identité visuelle, interfaces et mise en page.</p></div>
 <div><b>Université Roi Henri Christophe</b><p>Informatique, 2ème année : programmation, bases de données, réseaux.</p></div>
 <div><b>Cybersécurité (en cours)</b><p>Apprentissage continu et pentests pratiques.</p></div>
@@ -114,7 +96,7 @@ footer{border-top:1px solid var(--bd);padding:28px 0;color:var(--mut);text-align
 
 <section id="competences"><div class="w"><h2>Compétences</h2>
 <div class="g">
-<div class="c"><h3>Développement web</h3><span class="t">HTML</span><span class="t">CSS</span><span class="t">JavaScript</span><span class="t">Flask</span><span class="t">WordPress</span></div>
+<div class="c"><h3>Développement web</h3><span class="t">HTML</span><span class="t">CSS</span><span class="t">JavaScript</span><span class="t">React</span><span class="t">Python</span><span class="t">C</span><span class="t">Flask</span><span class="t">WordPress</span></div>
 <div class="c"><h3>Données</h3><span class="t">PostgreSQL</span><span class="t">SQLite</span><span class="t">Neon</span></div>
 <div class="c"><h3>Design</h3><span class="t">UI / UX</span><span class="t">Responsive</span><span class="t">Identité visuelle</span></div>
 <div class="c"><h3>Cybersécurité</h3><span class="t">Pentest</span><span class="t">Réseaux</span><span class="t">Monitoring</span></div>
@@ -138,28 +120,25 @@ footer{border-top:1px solid var(--bd);padding:28px 0;color:var(--mut);text-align
 
 <section id="projets"><div class="w"><h2>Projets</h2>
 <div class="g">
+<div class="c"><h3>D3_BUG Store</h3><p>Boutique en ligne.</p><span class="t">React</span><span class="t">Vite</span><span class="t">Supabase</span><p><a href="https://debugstore10.netlify.app/">Voir le site</a></p></div>
+<div class="c"><h3>Nan Katye A</h3><p>Jeu vidéo 3D haïtien, en développement.</p><span class="t">Unreal Engine 5</span><span class="t">Blender</span><p><a href="/nan-katye-a">Voir la page</a></p></div>
+<div class="c"><h3>CACO Digital</h3><p>Concept de gestion administrative scolaire.</p><span class="t">En conception</span></div>
 <div class="c"><h3>Digital Campus</h3><p>Plateforme de gestion universitaire : prototype frontend et base de données PostgreSQL.</p><span class="t">PostgreSQL</span><span class="t">Neon</span><span class="t">Frontend</span></div>
 <div class="c"><h3>NETGUARD</h3><p>Tableau de bord de surveillance réseau avec graphiques en temps réel.</p><span class="t">Flask</span><span class="t">SQLite</span><span class="t">Chart.js</span></div>
 <div class="c"><h3>Le NICLIB Coin des Saveurs</h3><p>Site multi-pages pour un restaurant fictif, projet de cours.</p><span class="t">HTML</span><span class="t">CSS</span></div>
-<div class="c"><h3>Jeu d'échecs</h3><p>Jeu d'échecs complet : règles officielles, ordinateur à 3 niveaux, indice et annulation.</p><span class="t">JavaScript</span><span class="t">Minimax</span></div>
 </div></div></section>
 
-<section id="nan-katye-a"><h2>Nan Katye A</h2><p>Mon projet de jeu haïtien, inspiré de la Cité Chauvel au Cap-Haïtien.</p><p><a href="/nan-katye-a">Découvrir l’univers du jeu</a></p></section>
-<section id="echecs"><div class="w"><h2>♟ Jouer aux échecs</h2>
-<div class="chess">
-<div id="bd"></div>
-<div class="side"><p id="st"></p><div id="pr" style="min-height:2.4em"></div>
-<div class="row"><select id="md"><option value="1">Contre l'ordinateur</option><option value="0">2 joueurs</option></select>
-<select id="cl"><option value="w">Je joue les Blancs</option><option value="b">Je joue les Noirs</option></select>
-<select id="lv"><option value="1">Facile</option><option value="2" selected>Moyen</option><option value="3">Difficile</option></select></div>
-<div class="row"><button id="nw">Nouvelle partie</button><button id="un">↩ Annuler</button><button id="fp">🔄 Retourner</button><button id="hn">💡 Indice</button></div>
-<p id="cp" class="note"></p><div id="hs"></div>
-<p class="note">Règles complètes : roque, prise en passant, promotion au choix, échec et mat, pat, nulle (50 coups, répétition, matériel insuffisant).</p></div>
+<section id="nan-katye-a"><div class="w"><h2>Nan Katye A</h2><div class="c"><p>Mon jeu 3D haïtien en développement, inspiré de la Cité Chauvel au Cap-Haïtien.</p><a class="cta" href="/nan-katye-a">Découvrir l’univers du jeu</a></div></div></section>
+
+<section id="terminal"><div class="w"><h2>Terminal</h2>
+<div class="c" style="font-family:ui-monospace,monospace">
+<div id="out" role="log" style="white-space:pre-wrap;max-height:260px;overflow:auto">Tape help puis Entrée.</div>
+<form id="tf"><label for="ti">$ </label><input id="ti" autocomplete="off" autocapitalize="off" style="font:inherit;font-size:16px;width:85%;background:none;color:inherit;border:0;border-bottom:1px solid var(--bd)"></form>
 </div></div></section>
 
 <section id="contact"><div class="w"><h2>Contact</h2>
 <div class="c"><p>Un projet, une question, une collaboration ? Écris-moi :</p>
-<a class="cta" href="mailto:estimondwickender10@gmail.com">✉️ estimondwickender10@gmail.com</a></div>
+<a class="cta" href="mailto:estimondwickender10@gmail.com">✉️ estimondwickender10@gmail.com</a> <a class="cta o" href="/assets/cv-estimond-wickender.pdf" download>📄 Télécharger mon CV</a></div>
 </div></section>
 <footer>© 2026 Estimond Wickender — Fait avec HTML, CSS et JavaScript</footer>
 
@@ -171,190 +150,17 @@ document.getElementById('th').onclick=()=>{
  const dk=R.dataset.theme?R.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
  R.dataset.theme=dk?'light':'dark';try{localStorage.setItem('th',R.dataset.theme)}catch(e){}};
 
-// Échecs
-const G={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'},V={p:100,n:320,b:330,r:500,q:900,k:0};
-const isW=c=>c===c.toUpperCase();
-const init=()=>[...'rnbqkbnr',...Array(8).fill('p'),...Array(32).fill(''),...Array(8).fill('P'),...'RNBQKBNR'];
-const KN=[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]],
- KG=[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]],
- DG=[[-1,-1],[-1,1],[1,-1],[1,1]],ST=[[-1,0],[1,0],[0,-1],[0,1]];
-const SQ=i=>'abcdefgh'[i&7]+(8-(i>>3)),ok=(r,f)=>r>=0&&r<8&&f>=0&&f<8;
-function att(b,s,w){const r=s>>3,f=s&7,pr=r+(w?1:-1);
- for(const d of[-1,1])if(ok(pr,f+d)&&b[pr*8+f+d]===(w?'P':'p'))return true;
- for(const[dr,df]of KN)if(ok(r+dr,f+df)&&b[(r+dr)*8+f+df]===(w?'N':'n'))return true;
- for(const[dr,df]of KG)if(ok(r+dr,f+df)&&b[(r+dr)*8+f+df]===(w?'K':'k'))return true;
- for(const[ds,p]of[[DG,'b'],[ST,'r']])for(const[dr,df]of ds){let nr=r+dr,nf=f+df;
-  while(ok(nr,nf)){const x=b[nr*8+nf];if(x){const t=x.toLowerCase();if(isW(x)===w&&(t===p||t==='q'))return true;break}nr+=dr;nf+=df}}
- return false}
-function pseudo(b,w,S){const m=[];
- for(let i=0;i<64;i++){const c=b[i];if(!c||isW(c)!==w)continue;
-  const t=c.toLowerCase(),r=i>>3,f=i&7;
-  if(t==='p'){const d=w?-1:1,r1=r+d;if(r1<0||r1>7)continue;
-   const add=(z,fl)=>{if(r1===0||r1===7)for(const p of'qrbn')m.push([i,z,p]);else m.push([i,z,fl])};
-   if(!b[r1*8+f]){add(r1*8+f);if(r===(w?6:1)&&!b[(r+2*d)*8+f])m.push([i,(r+2*d)*8+f])}
-   for(const df of[-1,1]){if(!ok(r1,f+df))continue;const z=r1*8+f+df,x=b[z];
-    if(x&&isW(x)!==w)add(z);else if(!x&&z===S.e)m.push([i,z,'e'])}
-  }else if(t==='n'||t==='k'){
-   for(const[dr,df]of(t==='n'?KN:KG)){if(!ok(r+dr,f+df))continue;const x=b[(r+dr)*8+f+df];if(!x||isW(x)!==w)m.push([i,(r+dr)*8+f+df])}
-   if(t==='k'&&i===(w?60:4)&&!att(b,i,!w)){const o=w?56:0,rk=w?'R':'r';
-    if(S.c.includes(w?'K':'k')&&b[o+7]===rk&&!b[o+5]&&!b[o+6]&&!att(b,o+5,!w)&&!att(b,o+6,!w))m.push([i,o+6,'c']);
-    if(S.c.includes(w?'Q':'q')&&b[o]===rk&&!b[o+1]&&!b[o+2]&&!b[o+3]&&!att(b,o+3,!w)&&!att(b,o+2,!w))m.push([i,o+2,'c'])}
-  }else{
-   for(const[dr,df]of t==='b'?DG:t==='r'?ST:DG.concat(ST)){let nr=r+dr,nf=f+df;
-    while(ok(nr,nf)){const x=b[nr*8+nf];if(!x)m.push([i,nr*8+nf]);else{if(isW(x)!==w)m.push([i,nr*8+nf]);break}nr+=dr;nf+=df}}
-  }}
- return m}
-const RT={60:'KQ',63:'K',56:'Q',4:'kq',7:'k',0:'q'};
-function ap(b,m,S){const[a,z,fl]=m,n=b.slice();let c=n[a];const w=isW(c);n[a]='';
- if(fl==='e')n[z+(w?8:-8)]='';
- if(fl==='c'){if(z>a){n[a+1]=n[a+3];n[a+3]=''}else{n[a-1]=n[a-4];n[a-4]=''}}
- if((c==='P'&&z<8)||(c==='p'&&z>55)){c=fl||'q';if(w)c=c.toUpperCase()}
- n[z]=c;let cs=S.c;
- for(const s of[a,z])if(RT[s])for(const ch of RT[s])cs=cs.replace(ch,'');
- return[n,{c:cs,e:(c.toLowerCase()==='p'&&Math.abs(z-a)===16)?(a+z)/2:-1}]}
-const inChk=(b,w)=>att(b,b.indexOf(w?'K':'k'),!w);
-const legal=(b,w,S)=>pseudo(b,w,S).filter(m=>!inChk(ap(b,m,S)[0],w));
-const under=m=>m[2]&&'rbn'.includes(m[2]);
-function ev(b){let s=0;for(let i=0;i<64;i++){const c=b[i];if(!c)continue;const t=c.toLowerCase(),r=i>>3,f=i&7;
- const v=V[t]+((t==='p'||t==='n'||t==='b')?(3.5-Math.abs(3.5-f))*6+(3.5-Math.abs(3.5-r))*4:0);s+=isW(c)?v:-v}return s}
-function search(b,w,S,d,al,be){
- if(!d)return ev(b);
- const ms=legal(b,w,S).filter(m=>!under(m)).sort((x,y)=>!!b[y[1]]-!!b[x[1]]);
- if(!ms.length)return inChk(b,w)?(w?-1e5-d:1e5+d):0;
- let best=w?-1e9:1e9;
- for(const m of ms){const[nb,ns]=ap(b,m,S),v=search(nb,!w,ns,d-1,al,be);
-  if(w){if(v>best)best=v;if(v>al)al=v}else{if(v<best)best=v;if(v<be)be=v}
-  if(be<=al)break}
- return best}
-
-const $=id=>document.getElementById(id),bd=$('bd');
-let b,S,turn,last,over,half,pos,H,hist,sel,mv,pend,hint,fl,res;
-const ai=()=>$('md').value==='1',hc=()=>$('cl').value==='w',key=()=>b.join('')+turn+S.c;
-const end=s=>{over=true;res=s};
-function newGame(){b=init();S={c:'KQkq',e:-1};turn=true;last=null;over=false;res='';half=0;H=[];hist=[];sel=null;pend=null;hint=null;
- fl=ai()&&!hc();pos=[key()];check();render();aiTurn()}
-function check(){mv=legal(b,turn,S);const ck=inChk(b,turn);
- if(!mv.length){end(ck?`Échec et mat ! Les ${turn?'Noirs':'Blancs'} gagnent 🏆`:'Pat — partie nulle 🤝');return ck}
- const k=key(),np=b.filter(c=>c&&c.toLowerCase()!=='k');
- if(half>=100)end('Nulle (règle des 50 coups) 🤝');
- else if(pos.filter(x=>x===k).length>=3)end('Nulle (triple répétition) 🤝');
- else if(np.length===0||(np.length===1&&'bn'.includes(np[0].toLowerCase())))end('Nulle (matériel insuffisant) 🤝');
- return ck}
-function notation(m,c,cap){const t=c.toUpperCase(),[a,z,f]=m;
- if(f==='c')return z>a?'O-O':'O-O-O';
- let s=t==='P'?(cap?SQ(a)[0]+'x':''):t+(cap?'x':'');
- s+=SQ(z);if(f&&'qrbn'.includes(f))s+='='+f.toUpperCase();return s}
-function play(m){
- H.push({b,S,turn,last,half,pos:pos.slice(),hist:hist.slice()});
- const c=b[m[0]],cap=!!b[m[1]]||m[2]==='e',san=notation(m,c,cap);
- [b,S]=ap(b,m,S);last=m;half=(c.toLowerCase()==='p'||cap)?0:half+1;turn=!turn;sel=null;pend=null;hint=null;
- pos.push(key());const ck=check();
- hist.push(san+(over&&ck?'#':ck?'+':''));render();aiTurn()}
-function best(d){const ms=mv.filter(m=>!under(m));let bv=turn?-1e9:1e9,pk=[];
- for(const m of ms){const[nb,ns]=ap(b,m,S),v=search(nb,!turn,ns,d-1,-1e9,1e9);
-  if(turn?v>bv:v<bv){bv=v;pk=[m]}else if(v===bv)pk.push(m)}
- return pk[Math.floor(Math.random()*pk.length)]}
-const aiTurn=()=>{if(ai()&&!over&&turn!==hc())setTimeout(()=>{if(!over&&mv.length)play(best(+$('lv').value))},80)};
-function click(i){
- if(over||(ai()&&turn!==hc()))return;
- if(sel!==null){const ms=mv.filter(m=>m[0]===sel&&m[1]===i);
-  if(ms.length===1){play(ms[0]);return}
-  if(ms.length>1){pend=ms;render();return}}
- pend=null;sel=(b[i]&&isW(b[i])===turn)?i:null;render()}
-function render(){
- const ck=inChk(b,turn);
- $('st').textContent=over?res:(ck?'Échec ! ':'')+`Au tour des ${turn?'Blancs':'Noirs'}`+(ai()&&turn!==hc()?' (réflexion…)':'');
- const ks=b.indexOf(turn?'K':'k'),tg=sel===null?[]:mv.filter(m=>m[0]===sel).map(m=>m[1]);
- bd.innerHTML='';
- for(let k=0;k<64;k++){const i=fl?63-k:k,d=document.createElement('div'),c=b[i];
-  let cl=((i>>3)+(i&7))%2?'D':'L';
-  if(i===sel)cl+=' s';if(last&&(i===last[0]||i===last[1]))cl+=' l';if(ck&&i===ks)cl+=' k';if(tg.includes(i))cl+=' m';if(hint&&(i===hint[0]||i===hint[1]))cl+=' h';
-  d.className=cl;
-  if(c){const s=document.createElement('span');s.className=isW(c)?'pw':'pb';s.textContent=G[c.toLowerCase()];d.appendChild(s)}
-  d.onclick=()=>click(i);bd.appendChild(d)}
- const I={p:8,n:2,b:2,r:2,q:1};let cw='',cb='';
- for(const t in I){cw+=G[t].repeat(Math.max(0,I[t]-b.filter(c=>c===t).length));cb+=G[t].repeat(Math.max(0,I[t]-b.filter(c=>c===t.toUpperCase()).length))}
- $('cp').innerHTML=`Pris par les Blancs : <span class="pb">${cw||'—'}</span><br>Pris par les Noirs : <span class="pw">${cb||'—'}</span>`;
- let h='';hist.forEach((s,i)=>{h+=(i%2?'':(i/2+1)+'. ')+s+' '});$('hs').textContent=h||'—';$('hs').scrollTop=1e5;
- const pr=$('pr');pr.innerHTML='';
- if(pend){pr.append('Promotion : ');for(const m of pend){const x=document.createElement('button');x.textContent=G[m[2]];x.onclick=()=>play(m);pr.appendChild(x)}}}
-$('nw').onclick=newGame;['md','cl','lv'].forEach(id=>$(id).onchange=newGame);
-$('fp').onclick=()=>{fl=!fl;render()};
-$('hn').onclick=()=>{if(over||(ai()&&turn!==hc()))return;hint=best(2);render()};
-$('un').onclick=()=>{let n=Math.min(ai()&&turn===hc()?2:1,H.length);if(!n)return;
- let s;while(n--)s=H.pop();
- ({b,S,turn,last,half,pos,hist}=s);over=false;res='';sel=null;pend=null;hint=null;check();render();aiTurn()};
-newGame();
+// Terminal
+const out=document.getElementById('out'),ti=document.getElementById('ti');
+const go=id=>()=>{document.getElementById(id).scrollIntoView();return 'Ouverture : '+id};
+const cmds={help:()=>'about, projects, skills, journey, nan-katye-a, contact, cv, clear',
+about:go('about'),projects:go('projets'),skills:go('competences'),journey:go('parcours'),'nan-katye-a':go('nan-katye-a'),contact:go('contact'),
+cv:()=>{document.querySelector('a[download]').click();return 'Téléchargement du CV'},
+clear:()=>{out.textContent='';return ''}};
+document.getElementById('tf').onsubmit=e=>{e.preventDefault();const c=ti.value.trim().toLowerCase();ti.value='';if(!c)return;
+const r=Object.hasOwn(cmds,c)?cmds[c]():'Commande inconnue. Tape help.';
+if(c!=='clear')out.textContent+='\n$ '+c+'\n'+r;out.scrollTop=out.scrollHeight};
 </script>
  <script src="/experience.js" defer></script>
- <section id="profil" style="max-width:860px;margin:auto;padding:40px 24px;text-align:center">
-  <img src="/estimond-wickender.jpg"
-       alt="Portrait d’Estimond Wickender"
-       width="240" height="240"
-       style="border-radius:50%;max-width:100%;height:auto">
-
-  <h2>Estimond Wickender</h2>
-  <p><strong>Étudiant en informatique · Développeur web · Designer · Créateur de jeux</strong></p>
-
-  <p>
-    Je suis Estimond Wickender, étudiant en deuxième année d’informatique
-    à l’Université Roi Henri Christophe. Passionné par les technologies,
-    la création numérique et le développement web, je cherche à enrichir
-    mes connaissances et à transformer mes idées en projets concrets.
-  </p>
-
-  <p>
-    En tant que développeur web et designer, je m’intéresse à la création
-    de sites modernes, accessibles et agréables à utiliser. J’accorde
-    une grande importance à l’identité visuelle, à la clarté des
-    interfaces et à l’expérience des utilisateurs.
-  </p>
-
-  <p>
-    Je me forme également à la cybersécurité pour approfondir ma
-    compréhension du fonctionnement des systèmes informatiques et
-    élargir mes compétences techniques.
-  </p>
-
-  <h3>Mon projet en cours</h3>
-  <p>
-    Je développe actuellement <strong>Nan Katye A</strong>, un jeu
-    qui représente pour moi une occasion de réunir créativité,
-    conception et programmation. Ce projet est encore en développement
-    et fait partie de mon parcours de créateur numérique.
-  </p>
-
-  <h3>Ma vision</h3>
-  <p>
-    Mon objectif est de continuer à progresser dans les métiers du
-    numérique, de développer mon portfolio et de créer des expériences
-    qui associent technologie, design et imagination.
-  </p>
-</section>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "@id": "https://estimond-wickender.netlify.app/#me",
-  "name": "Estimond Wickender",
-  "alternateName": "EstimondWickender",
-  "url": "https://estimond-wickender.netlify.app/",
-  "image": "https://estimond-wickender.netlify.app/estimond-wickender.jpg",
-  "description": "Étudiant en informatique, développeur web, designer et créateur du jeu Nan Katye A.",
-  "jobTitle": "Développeur web et designer",
-  "affiliation": {
-    "@type": "CollegeOrUniversity",
-    "name": "Université Roi Henri Christophe"
-  },
-  "knowsAbout": [
-    "Développement web",
-    "Design numérique",
-    "Informatique",
-    "Cybersécurité",
-    "Création de jeux"
-  ]
-}
-</script>
 </body>
 </html>
