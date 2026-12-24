@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cité Chauvel — World Building</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{--bg:#101315;--card:#1a1f23;--tx:#eceae3;--mut:#9ba4a8;--reel:#4fc3a1;--jeu:#ffad42}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:20px 16px 60px}
+h1,h2,.tag{font-family:ui-monospace,Consolas,monospace;line-height:1.25}
+h2{margin-top:44px;border-left:5px solid var(--reel);padding-left:12px}
+h2.jeu{border-color:var(--jeu)}
+a{color:var(--reel)}
+input,select,textarea,button{font:inherit;color:inherit;background:var(--card);border:1px solid #485257;border-radius:6px;padding:8px 10px;max-width:100%}
+textarea{width:100%}
+button{cursor:pointer}
+#map{height:min(65vh,480px);border-radius:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
+.card{background:var(--card);border-radius:8px;padding:12px;min-width:0}
+.card img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#000}
+.card>*{margin:0 0 8px}
+.tag{color:var(--mut);font-size:12px}
+</style>
+</head>
+<body>
+<main>
+<p class="tag">NAN KATYE A — LAVI CITÉ / DOSSIER DE PRODUCTION / MISSION 01</p>
+<h1>Cité Chauvel — World Building</h1>
+<p><b style="color:var(--reel)">Vert : lieux réels et références.</b> <b style="color:var(--jeu)">Orange : lieux inventés pour le jeu.</b></p>
+
+<h2>Lieux réels</h2>
+<p>Clique sur la carte pour ajouter un lieu que tu connais et confirmes.</p>
+<div id="map"></div>
+<div class="grid" id="reperes" style="margin-top:14px"></div>
+
+<h2>Galerie de références</h2>
+<p>N’ajoute que des images que tu as le droit d’utiliser. La source reste affichée sous chaque image.</p>
+<form class="row" id="ajout">
+  <input type="file" id="fichier" accept="image/*" required aria-label="Image">
+  <select id="sujet" aria-label="Sujet"></select>
+  <select id="cat" aria-label="Catégorie"></select>
+  <input id="source" required placeholder="Source / auteur (obligatoire)">
+  <input id="note" placeholder="Note de production">
+  <button>Ajouter la capture</button>
+</form>
+<div class="row"><label>Filtrer <select id="filtre"></select></label></div>
+<div class="grid" id="galerie"></div>
+
+<h2 class="jeu">Mission 01 : « Retou nan Katye a »</h2>
+<p>Lieux <b>fictifs</b> à construire. Ils ne sont volontairement pas placés sur la carte réelle.</p>
+<div class="grid" id="mission"></div>
+
+<h2>Sauvegarde</h2>
+<p>Tes ajouts restent dans ce navigateur. Exporte-les régulièrement.</p>
+<div class="row"><button id="export">Exporter (.json)</button><label>Importer <input type="file" id="import" accept=".json"></label></div>
+<p id="etat" role="status"></p>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+// À MODIFIER ICI
+const CENTRE = [19.739704, -72.21427]; // Cité Chauvel, repère Mapcarta / OpenStreetMap
+const SUJETS = ["Rues","Façades","Toits en tôle","Escaliers","Boutiques","Motos","Vue depuis les dalles"];
+const CATS = ["architecture","matériaux","végétation","mobilier","ambiance"];
+const LIEUX = [
+  ["cabane","Cabane de David","Planches et tôle sur la dalle familiale ; point de départ."],
+  ["escalier","Escalier","Descente de la dalle vers la rue, en bois et béton."],
+  ["boutique","Boutique de Mirlande","Petit commerce devant la maison."],
+  ["kafou","Carrefour de Ti-Marc","Rencontre avec Ti-Marc et sa moto."],
+  ["atelier","Atelier de livraison","Destination du paquet, au centre du quartier."]];
+
+const $ = id => document.getElementById(id);
+const h = (tag, props={}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const gmaps = (a,b) => `https://www.google.com/maps/search/?api=1&query=${a},${b}`;
+const lien = (url,txt) => h("a",{href:url,target:"_blank",rel:"noopener",textContent:txt});
+let data = {reperes:[], captures:[], mission:{}};
+
+// Stockage (IndexedDB : les images sont trop lourdes pour localStorage)
+const base = new Promise((ok,ko) => { const r = indexedDB.open("cite-chauvel",1);
+  r.onupgradeneeded = () => r.result.createObjectStore("d"); r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error); });
+const op = async (mode, fn) => { const db = await base; return new Promise((ok,ko) => {
+  const t = db.transaction("d",mode), r = fn(t.objectStore("d")); t.oncomplete = () => ok(r.result); t.onerror = t.onabort = () => ko(t.error); }); };
+const sauver = () => op("readwrite", s => s.put(data,"all")).catch(() => $("etat").textContent = "Sauvegarde impossible : exporte tes données.");
+
+// Carte satellite
+let calque;
+if (window.L) {
+  const map = L.map("map").setView(CENTRE, 17);
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+    {maxZoom:19, maxNativeZoom:18, attribution:"Imagerie © Esri, Maxar, Earthstar Geographics et contributeurs"}).addTo(map);
+  calque = L.layerGroup().addTo(map);
+  map.on("click", e => {
+    const nom = prompt("Nom du lieu réel que tu confirmes :");
+    if (!nom || !nom.trim()) return;
+    data.reperes.push({nom:nom.trim(), lat:+e.latlng.lat.toFixed(6), lng:+e.latlng.lng.toFixed(6)});
+    sauver(); reperes();
+  });
+} else $("map").textContent = "Carte indisponible : vérifie ta connexion.";
+
+function carteLieu(nom, lat, lng, statut, i) {
+  const c = h("div",{className:"card"}, h("p",{className:"tag",textContent:statut}), h("h3",{textContent:nom}),
+    h("p",{}, lien(gmaps(lat,lng),"Ouvrir dans Google Maps")));
+  if (i !== undefined) c.append(h("button",{textContent:"Supprimer",onclick:() => { data.reperes.splice(i,1); sauver(); reperes(); }}));
+  return c;
+}
+function reperes() {
+  $("reperes").replaceChildren(carteLieu("Cité Chauvel", ...CENTRE, "REPÈRE GÉNÉRAL DU QUARTIER (approximatif)"),
+    ...data.reperes.map((r,i) => carteLieu(r.nom, r.lat, r.lng, "RÉEL, CONFIRMÉ PAR L’AUTEUR", i)));
+  if (!calque) return;
+  calque.clearLayers();
+  [{nom:"Cité Chauvel (approximatif)",lat:CENTRE[0],lng:CENTRE[1]}, ...data.reperes].forEach(r =>
+    L.circleMarker([r.lat,r.lng],{color:"#4fc3a1",radius:9})
+      .bindPopup(h("div",{}, h("b",{textContent:r.nom}), h("br"), lien(gmaps(r.lat,r.lng),"Google Maps"))).addTo(calque));
+}
+
+// Galerie
+const options = (sel, liste) => liste.forEach(v => $(sel).append(new Option(v)));
+options("sujet",SUJETS); options("cat",CATS); options("filtre",["Tout",...SUJETS,...CATS]);
+function galerie() {
+  const f = $("filtre").value;
+  const vues = data.captures.filter(c => f === "Tout" || c.sujet === f || c.cat === f);
+  $("galerie").replaceChildren(...vues.map(c => {
+    const champ = (cle, label) => h("label",{style:"display:block"}, label,
+      h("textarea",{rows:2, value:c[cle], onchange:e => { c[cle] = e.target.value; sauver(); }}));
+    const cat = h("select",{onchange:e => { c.cat = e.target.value; sauver(); galerie(); }}, ...CATS.map(v => new Option(v)));
+    cat.value = c.cat;
+    return h("figure",{className:"card",style:"margin:0"}, h("img",{src:c.img,alt:c.sujet}),
+      h("figcaption",{className:"tag",textContent:`${c.sujet} · Source : ${c.source || "à renseigner"}`}),
+      cat, champ("source","Source"), champ("note","Note"),
+      h("button",{textContent:"Supprimer",onclick:() => { if (confirm("Supprimer cette capture ?")) { data.captures.splice(data.captures.indexOf(c),1); sauver(); galerie(); } }}));
+  }));
+  if (!vues.length) $("galerie").append(h("p",{textContent:"Aucune capture pour le moment."}));
+}
+$("filtre").onchange = galerie;
+$("ajout").onsubmit = async e => {
+  e.preventDefault();
+  if (!$("source").value.trim()) { $("etat").textContent = "Indique la source."; return; }
+  try {
+    const img = await createImageBitmap($("fichier").files[0]);
+    const k = Math.min(1, 1600 / Math.max(img.width,img.height));
+    const c = h("canvas",{width:img.width*k, height:img.height*k});
+    c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+    data.captures.push({img:c.toDataURL("image/jpeg",.82), sujet:$("sujet").value, cat:$("cat").value, source:$("source").value.trim(), note:$("note").value});
+    e.target.reset(); $("etat").textContent = "Capture ajoutée."; sauver(); galerie();
+  } catch { $("etat").textContent = "Image illisible. Essaie un JPG ou un PNG."; }
+};
+
+// Mission 01
+function mission() {
+  $("mission").replaceChildren(...LIEUX.map(([id,nom,desc]) => {
+    const m = data.mission[id] ||= {statut:"À faire", note:""};
+    const statut = h("select",{onchange:e => { m.statut = e.target.value; sauver(); }}, ...["À faire","Blockout","Modélisé","Intégré UE5"].map(v => new Option(v)));
+    statut.value = m.statut;
+    return h("div",{className:"card",style:"border-top:3px solid var(--jeu)"}, h("p",{className:"tag",textContent:"FICTIF"}),
+      h("h3",{textContent:nom}), h("p",{textContent:desc}), statut,
+      h("textarea",{rows:3, placeholder:"Notes de décor et de gameplay", value:m.note, onchange:e => { m.note = e.target.value; sauver(); }}));
+  }));
+}
+
+// Export / import
+$("export").onclick = () => {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(data)],{type:"application/json"}));
+  h("a",{href:url,download:"cite-chauvel-data.json"}).click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+function charger(d) {
+  data = {
+    reperes: (d.reperes || []).filter(r => r.nom && Number.isFinite(r.lat) && Number.isFinite(r.lng)),
+    captures: (d.captures || []).filter(c => String(c.img).startsWith("data:image/")),
+    mission: d.mission || {}};
+}
+const tout = () => { reperes(); galerie(); mission(); };
+$("import").onchange = async e => {
+  try {
+    const d = JSON.parse(await e.target.files[0].text());
+    if (!confirm("Remplacer les données actuelles par ce fichier ?")) return;
+    charger(d); sauver(); tout();
+  } catch { $("etat").textContent = "Fichier JSON invalide."; }
+};
+
+// Démarrage : données locales, sinon le fichier publié à côté de la page
+(async () => {
+  try {
+    const local = await op("readonly", s => s.get("all"));
+    if (local) charger(local);
+    else { const r = await fetch("cite-chauvel-data.json"); if (r.ok) charger(await r.json()); }
+  } catch {}
+  tout();
+})();
+</script>
+</body>
+</html>
