@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lakou Dev : apprendre le web et la 3D | Estimond Wickender</title>
+<meta name="description" content="Des leçons courtes en français, résumées en créole : HTML, mise en ligne avec GitHub et Netlify, et Blender.">
+<link rel="canonical" href="https://estimond-wickender.netlify.app/lakou">
+<style>
+:root{--bg:#10141f;--card:#1b2233;--tx:#f2efe8;--ac:#ffad42}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:24px 18px 60px}
+a,summary{color:var(--ac)}
+h1,h2{font-family:Georgia,serif;line-height:1.2}
+article,pre,.kr{background:var(--card);border-radius:10px;padding:16px}
+article{margin:28px 0}
+pre{background:#080b12;overflow-x:auto}
+.kr{border-left:4px solid var(--ac);background:none}
+summary{cursor:pointer;font-size:1.25rem;font-weight:700}
+button{font:inherit;color:var(--tx);background:none;border:1px solid var(--ac);border-radius:8px;padding:8px 12px;margin:0 6px 8px 0;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<a href="/">Retour au portfolio</a>
+<h1>Lakou Dev</h1>
+<p>J’apprends, je construis, je partage.</p>
+
+<article><details open><summary>1. Créer sa première page HTML</summary>
+<p class="kr"><b>An kreyòl :</b> HTML se eskèlèt yon paj wèb. Ekri kòd la, anrejistre l, epi louvri l nan navigatè a.</p>
+<p>HTML décrit le contenu d’une page avec des balises. Dans VS Code, crée <code>index.html</code>, colle ceci, enregistre et ouvre le fichier dans ton navigateur.</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;Ma page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Bonjou !&lt;/h1&gt;
+  &lt;p&gt;Voici ma première page.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p><b>Exercice :</b> ajoute un deuxième paragraphe qui présente ton quartier.</p>
+<div class="quiz" data-q="Quelle balise crée le titre principal ?" data-r="<h1>|<p>|<title>"></div>
+</details></article>
+
+<article><details><summary>2. Mettre son site en ligne</summary>
+<p class="kr"><b>An kreyòl :</b> GitHub kenbe kòd ou. Netlify pran kòd la epi li mete sit la sou entènèt.</p>
+<ol>
+<li>Sur GitHub, crée un dépôt public.</li>
+<li>Envoie tes fichiers avec <b>Add file → Upload files</b>. <code>index.html</code> doit être à la racine.</li>
+<li>Sur Netlify, importe le dépôt, laisse la commande de build vide et publie le dossier <code>.</code></li>
+<li>Ensuite, chaque commit sur GitHub met le site à jour.</li>
+</ol>
+<p><b>Attention :</b> ne mets jamais de mot de passe ou de clé secrète dans un dépôt public.</p>
+<p><b>Exercice :</b> publie la page de la leçon 1 et ouvre-la sur ton téléphone.</p>
+<div class="quiz" data-q="Comment doit s’appeler la page d’accueil ?" data-r="index.html|accueil.docx|Index final.html"></div>
+</details></article>
+
+<article><details><summary>3. Modéliser une maison simple dans Blender</summary>
+<p class="kr"><b>An kreyòl :</b> Kòmanse ak yon kib. Chanje gwosè l, ajoute yon do kay, epi mete yon pòt.</p>
+<ol>
+<li>Garde le cube de départ, ou ajoute-en un avec <code>Shift + A → Maillage → Cube</code>.</li>
+<li><code>S</code> change la taille ; <code>S</code> puis <code>X</code> élargit sur un seul axe.</li>
+<li><code>G</code> puis <code>Z</code> monte la maison pour la poser sur le sol.</li>
+<li>Pour le toit en dalle, ajoute un second cube, aplatis-le avec <code>S</code>, <code>Z</code> et place-le au-dessus.</li>
+<li>Pour la porte, ajoute un cube fin et place-le contre la façade.</li>
+</ol>
+<p><b>Exercice :</b> duplique la maison avec <code>Shift + D</code> et donne-lui une autre couleur.</p>
+<div class="quiz" data-q="Quelle touche déplace un objet ?" data-r="G|S|R"></div>
+</details></article>
+</main>
+<script>
+// La première réponse de data-r est la bonne ; l'ordre est mélangé à l'affichage
+document.querySelectorAll(".quiz").forEach(q => {
+  const titre = document.createElement("p"), retour = document.createElement("p");
+  titre.textContent = "Quiz : " + q.dataset.q;
+  retour.setAttribute("role", "status");
+  q.append(titre);
+  q.dataset.r.split("|").map((texte, i) => ({texte, ok: i === 0, o: Math.random()}))
+    .sort((a, b) => a.o - b.o).forEach(c => {
+      const b = document.createElement("button");
+      b.textContent = c.texte;
+      b.onclick = () => retour.textContent = c.ok ? "Bravo, bon repons !" : "Pas encore. Essaie de nouveau.";
+      q.append(b);
+    });
+  q.append(retour);
+});
+</script>
+</body>
+</html>
